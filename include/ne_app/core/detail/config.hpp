@@ -5,8 +5,8 @@
 #ifndef NEAPP_AVKON_CONFIG_HPP
 #define NEAPP_AVKON_CONFIG_HPP
 
-#include <boost/asio.hpp>
 #include <boost/assert/source_location.hpp>
+#include <boost/asio.hpp>
 
 #ifndef _MSC_VER
 #ifndef AVKON_EXPORT

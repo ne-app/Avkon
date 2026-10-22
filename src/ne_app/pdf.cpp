@@ -43,7 +43,7 @@ ne_app::core::stream_type& operator>>(
   if (obj.value_.bad()) ne_app::core::throw_pdf_error();
   if (obj.value_.eof()) ne_app::core::throw_pdf_error();
 
-  static std::atomic_flag flg = ATOMIC_FLAG_INIT;
+  static std::atomic_flag flg{ATOMIC_FLAG_INIT};
 
   while (!flg.test_and_set(std::memory_order_acquire));
 

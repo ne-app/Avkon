@@ -23,7 +23,7 @@
 
 static constexpr auto kViewName = "AVKON - HTML Viewer";
 
-int ::ne_app::html::render(const char* path, const size_t len, bool debug) {
+int ::ne_app::html::render(const char* path, const size_t& len, bool debug) {
   if (!len) return EXIT_FAILURE;
 
   static_assert(std::is_same_v<decltype(path), std::nullptr_t> == false, "path is nullptr_t.");
