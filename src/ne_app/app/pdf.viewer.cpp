@@ -30,12 +30,10 @@ int ::ne_app::pdf::render(const char* path, const size_t& len, bool debug) {
 
   try {
     webview::webview w(debug, nullptr);
-    
     w.set_title(kViewName);
     w.set_size(1280, 720, WEBVIEW_HINT_NONE);
 
     ne_app::core::stream_type ss;
-    
     std::ifstream fs(path ? path : "");
 
     if (fs.good()) {
@@ -50,3 +48,5 @@ int ::ne_app::pdf::render(const char* path, const size_t& len, bool debug) {
 
   return EXIT_SUCCESS;
 }
+
+// EOF

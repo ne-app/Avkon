@@ -40,3 +40,5 @@ namespace ne_app {
     using file_stream = std::fstream;
 
 }
+
+// EOF
