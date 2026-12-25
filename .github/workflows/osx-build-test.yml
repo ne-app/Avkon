@@ -1,0 +1,21 @@
+name: Ne.app AVKON OSX [BUILD]
+
+on:
+  push:
+    branches: [ "develop" ]
+  pull_request:
+    branches: [ "develop" ]
+
+env:
+  BUILD_TYPE: AVKON_BUILD
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    - name: Attempt APT install.
+      run: brew upgrade -y
+    - name: Attempt Boost install.
+      run: brew install libboost-dev libtbb-dev
