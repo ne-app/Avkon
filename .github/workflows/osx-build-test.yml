@@ -18,4 +18,4 @@ jobs:
     - name: Attempt APT install.
       run: brew upgrade -y
     - name: Attempt Boost install.
-      run: brew install libboost-dev libtbb-dev
+      run: brew install boost libtbb-dev
