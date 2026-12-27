@@ -11,6 +11,6 @@
 namespace ne_app::qs {
 
 bool AVKON_EXPORT is_too_large() noexcept;
-void AVKON_EXPORT index_file(const std::string& path);
+void AVKON_EXPORT index_file(const std::string& path) noexcept;
 
 }  // namespace ne_app::qs

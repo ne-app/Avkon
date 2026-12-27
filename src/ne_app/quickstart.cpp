@@ -3,7 +3,6 @@
 // Official repository: https://github.com/ne-app/adb
 
 #include <atomic>
-#include <boost/throw_exception.hpp>
 #include <exception>
 #include <filesystem>
 #include <ne_app/quickstart/quickstart.hpp>
@@ -45,11 +44,6 @@ const char* file_type_to_str(const quickstart_type& quickstart_type) {
   }
 }
 
-void throw_error(const std::exception& e) {
-  std::printf("QS-ERROR: Location: %s", e.what());
-  ::boost::throw_with_location(e);
-}
-
 }  // namespace detail
 
 /// @brief checks if the chunks aren't too big.
@@ -62,7 +56,7 @@ bool AVKON_EXPORT is_too_large() noexcept {
 
 /// @brief Adds the chunks to the QS append-only kDocumentChunks part.
 /// @param path the filesystem path used to index
-void AVKON_EXPORT index_file(const std::string& path) {
+void AVKON_EXPORT index_file(const std::string& path) noexcept {
   if (false == std::filesystem::exists(path)) return;
   if (false == std::filesystem::is_regular_file(path)) return;
   if (true == std::filesystem::is_block_file(path)) return;
@@ -70,8 +64,6 @@ void AVKON_EXPORT index_file(const std::string& path) {
   std::fstream file(path, std::ios::in | std::ios::binary);
 
   if (!file.is_open()) {
-    ::boost::throw_exception(
-        std::runtime_error("Failed to open file: " + path));
     return;
   }
 
@@ -82,11 +74,9 @@ void AVKON_EXPORT index_file(const std::string& path) {
   while (!flg.test_and_set(std::memory_order_acquire));
 
   std::stringstream ss;
-
   ss << file.rdbuf();
 
   std::string content = ss.str();
-
   size_t off_card{};
 
   try {
@@ -106,7 +96,7 @@ void AVKON_EXPORT index_file(const std::string& path) {
     flg.clear(std::memory_order_release);
   } catch (const std::exception& e) {
     flg.clear(std::memory_order_release);
-    detail::throw_error(e);
+    return;
   }
 }
 
